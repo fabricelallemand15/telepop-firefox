@@ -81,8 +81,8 @@ jobs:
           cp -r telecommande _site/telecommande
           # L'archive de la release est copiée sous un nom stable pour le site,
           # et l'archive des sources accompagne la soumission AMO.
-          cp artifacts/telepop-*.zip _site/telepop-firefox.zip
-          cp artifacts/*-source.zip _site/telepop-firefox-source.zip
+          cp artifacts/telepop-[0-9]*.zip _site/telepop-firefox.zip
+          cp artifacts/telepop-source-*.zip _site/telepop-firefox-source.zip
           touch _site/.nojekyll
 
       - uses: actions/upload-pages-artifact@v3

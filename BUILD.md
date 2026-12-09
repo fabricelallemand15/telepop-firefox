@@ -102,11 +102,11 @@ unminified source is available in the same tarball (`peerjs.js`, `bundler.mjs` +
 
 ## 5. Source archive
 
-`telepop-firefox-0.1.0-source.zip` is produced from the git tag by `scripts/source-archive.sh`
+`telepop-source-0.1.0.zip` is produced from the git tag by `scripts/source-archive.sh`
 (it is the repository content without `.git`, `node_modules` or build output). Regenerate it:
 
 ```sh
-npm run source        # → artifacts/telepop-firefox-0.1.0-source.zip
+npm run source        # → artifacts/telepop-source-0.1.0.zip
 ```
 
 Nothing in the archive is generated: every file is either hand-written source, the (unmodified)

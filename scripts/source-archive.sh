@@ -17,7 +17,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 version="$(node -p 'require("./extension/manifest.json").version')"
-out="${1:-artifacts/telepop-firefox-$version-source.zip}"
+out="${1:-artifacts/telepop-source-$version.zip}"
 
 mkdir -p "$(dirname "$out")"
 rm -f "$out"
