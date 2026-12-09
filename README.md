@@ -69,6 +69,9 @@ telepop-firefox/
 ├── telecommande/                 Page web ouverte sur le téléphone (PWA)
 ├── site/                         Page d'accueil publiée sur GitHub Pages
 ├── store/                        Textes et visuels de la fiche addons.mozilla.org
+├── scripts/source-archive.sh     Archive des sources à joindre à la soumission AMO
+├── BUILD.md                      Compilation pas à pas (pour les réviseurs AMO)
+├── setup.sh                      Prérequis + vérification des bibliothèques + build
 ├── LICENSE
 └── README.md
 ```
@@ -89,12 +92,21 @@ toute modification du protocole doit être faite des deux côtés.
 
 Le module temporaire disparaît au redémarrage de Firefox.
 
-### Avec web-ext (rechargement automatique)
+### Compilation (aucune étape de transpilation)
+
+L'extension n'a pas de phase de compilation : les fichiers de `extension/` sont livrés tels
+quels, `web-ext build` se contente de les zipper. L'outillage est épinglé dans
+`package.json` / `package-lock.json`.
 
 ```sh
-npx web-ext run --source-dir extension
-npx web-ext lint --source-dir extension   # même analyse que addons.mozilla.org
+bash setup.sh     # vérifie Node ≥ 20, installe web-ext, contrôle les bibliothèques, construit
+npm run start     # Firefox avec rechargement automatique
+npm run lint      # même analyse que addons.mozilla.org
+npm run source    # archive des sources à joindre à la soumission AMO
 ```
+
+La procédure complète (environnement, versions, empreintes des bibliothèques tierces,
+comparaison avec le paquet publié) est décrite dans [`BUILD.md`](BUILD.md).
 
 ### Depuis le site ou une release
 
@@ -151,6 +163,9 @@ visuels 1280×800 dans [`store/screenshots/`](store/screenshots). Identifiant fi
 1. **Première soumission, à la main** : l'API d'AMO ne crée pas d'add-on, il faut passer par
    https://addons.mozilla.org/developers/addon/submit/ et déposer l'archive. Choisir
    *Publié sur AMO* (canal « listed ») pour une fiche publique après revue.
+   Comme `vendor/peerjs.min.js` est un fichier minifié, AMO demande aussi le **code source** :
+   joindre [telepop-firefox-source.zip](https://fabricelallemand15.github.io/telepop-firefox/telepop-firefox-source.zip)
+   (généré par `npm run source`), qui contient `BUILD.md` et `setup.sh`.
 2. **Versions suivantes, automatiques** : créer les secrets de dépôt `AMO_API_KEY` et
    `AMO_API_SECRET` (clé générée sur https://addons.mozilla.org/developers/addon/api/key/),
    puis lancer le workflow [`.github/workflows/publish-amo.yml`](.github/workflows/publish-amo.yml)

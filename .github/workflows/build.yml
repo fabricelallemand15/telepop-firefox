@@ -47,12 +47,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+
+      - name: Outillage épinglé (web-ext)
+        run: npm ci --no-audit --no-fund
 
       - name: Analyse (règles addons.mozilla.org)
-        run: npx --yes web-ext@latest lint --source-dir extension
+        run: npm run lint
 
       - name: Construction de l'archive
-        run: npx --yes web-ext@latest build --source-dir extension --artifacts-dir artifacts
+        run: npm run build
+
+      - name: Archive des sources (pour addons.mozilla.org)
+        run: npm run source
 
       - uses: actions/upload-artifact@v4
         with:
@@ -72,7 +79,10 @@ jobs:
           mkdir -p _site
           cp site/index.html _site/index.html
           cp -r telecommande _site/telecommande
-          cp artifacts/*.zip _site/telepop-firefox.zip
+          # L'archive de la release est copiée sous un nom stable pour le site,
+          # et l'archive des sources accompagne la soumission AMO.
+          cp artifacts/telepop-*.zip _site/telepop-firefox.zip
+          cp artifacts/*-source.zip _site/telepop-firefox-source.zip
           touch _site/.nojekyll
 
       - uses: actions/upload-pages-artifact@v3

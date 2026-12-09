@@ -1,0 +1,25 @@
+{
+  "name": "telepop-firefox",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Telepop - extension Firefox : pilotez Firefox depuis votre téléphone",
+  "license": "AGPL-3.0",
+  "homepage": "https://fabricelallemand15.github.io/telepop-firefox/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fabricelallemand15/telepop-firefox.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint": "web-ext lint --source-dir extension",
+    "build": "web-ext build --source-dir extension --artifacts-dir artifacts",
+    "start": "web-ext run --source-dir extension",
+    "sign": "web-ext sign --source-dir extension --channel listed --artifacts-dir signed",
+    "source": "bash scripts/source-archive.sh"
+  },
+  "devDependencies": {
+    "web-ext": "10.9.0"
+  }
+}

@@ -37,9 +37,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+
+      - name: Outillage épinglé (web-ext)
+        run: npm ci --no-audit --no-fund
 
       - name: Analyse (règles addons.mozilla.org)
-        run: npx --yes web-ext@latest lint --source-dir extension
+        run: npm run lint
 
       - name: Soumission à AMO (canal listed)
         env:
@@ -49,7 +53,7 @@ jobs:
           # le temps d'attente du premier envoi.
           WEB_EXT_TIMEOUT: 600000
         run: |
-          npx --yes web-ext@latest sign \
+          npx web-ext sign \
             --source-dir extension \
             --channel listed \
             --artifacts-dir signed \

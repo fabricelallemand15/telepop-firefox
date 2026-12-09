@@ -1,6 +1,7 @@
 # Archives produites par web-ext
 artifacts/
 web-ext-artifacts/
+signed/
 *.zip
 
 # Outils
