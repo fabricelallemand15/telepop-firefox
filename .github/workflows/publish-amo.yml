@@ -1,0 +1,63 @@
+#
+#  Telepop - extension Firefox : publication sur addons.mozilla.org
+#
+#  Auteur : Laurent Abbal et Fabrice Lallemand (© 2026)
+#  Site : https://fabricelallemand15.github.io/telepop-firefox/
+#  Code source : https://github.com/fabricelallemand15/telepop-firefox
+#
+#  Licence(s) :
+#  - Code : AGPL-3.0
+#
+#  Soumet la version courante à AMO (canal « listed » : publication publique après revue).
+#
+#  Prérequis :
+#   1. l'add-on doit déjà exister sur AMO (première soumission faite à la main, avec
+#      l'archive de la release ; l'API ne crée pas d'add-on) ;
+#   2. deux secrets de dépôt à créer dans Settings > Secrets and variables > Actions :
+#        AMO_API_KEY     (format « user:12345678:123 »)
+#        AMO_API_SECRET  (clé JWT générée sur https://addons.mozilla.org/developers/addon/api/key/)
+#
+#  Déclenchement : manuel (Actions > « Publication AMO » > Run workflow) ou sur un tag v*.
+name: Publication AMO
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Analyse (règles addons.mozilla.org)
+        run: npx --yes web-ext@latest lint --source-dir extension
+
+      - name: Soumission à AMO (canal listed)
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.AMO_API_KEY }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_API_SECRET }}
+          # Un délai plus long que la valeur par défaut : la revue humaine peut dépasser
+          # le temps d'attente du premier envoi.
+          WEB_EXT_TIMEOUT: 600000
+        run: |
+          npx --yes web-ext@latest sign \
+            --source-dir extension \
+            --channel listed \
+            --artifacts-dir signed \
+            --api-key "$WEB_EXT_API_KEY" \
+            --api-secret "$WEB_EXT_API_SECRET"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: telepop-signe-par-amo
+          path: signed/*.xpi
+          if-no-files-found: ignore

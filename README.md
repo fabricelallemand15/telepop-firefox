@@ -68,6 +68,7 @@ telepop-firefox/
 │   └── vendor/                   PeerJS, qrcode-generator
 ├── telecommande/                 Page web ouverte sur le téléphone (PWA)
 ├── site/                         Page d'accueil publiée sur GitHub Pages
+├── store/                        Textes et visuels de la fiche addons.mozilla.org
 ├── LICENSE
 └── README.md
 ```
@@ -140,8 +141,23 @@ Sur un tag `v*`, l'archive est en outre attachée à une release GitHub :
 git tag v0.1.0 && git push origin v0.1.0
 ```
 
-Publier sur addons.mozilla.org : soit déposer l'archive de la release, soit `web-ext sign`
-(jeton API AMO), puis mettre à jour le numéro de version dans `manifest.json`.
+### Publier sur addons.mozilla.org
+
+Tous les textes de la fiche (nom, résumé, description, justification des permissions et notes
+pour les réviseurs) sont prêts dans [`store/amo-listing.md`](store/amo-listing.md), avec deux
+visuels 1280×800 dans [`store/screenshots/`](store/screenshots). Identifiant figé :
+`telepop@fabricelallemand15.github.io`.
+
+1. **Première soumission, à la main** : l'API d'AMO ne crée pas d'add-on, il faut passer par
+   https://addons.mozilla.org/developers/addon/submit/ et déposer l'archive. Choisir
+   *Publié sur AMO* (canal « listed ») pour une fiche publique après revue.
+2. **Versions suivantes, automatiques** : créer les secrets de dépôt `AMO_API_KEY` et
+   `AMO_API_SECRET` (clé générée sur https://addons.mozilla.org/developers/addon/api/key/),
+   puis lancer le workflow [`.github/workflows/publish-amo.yml`](.github/workflows/publish-amo.yml)
+   (manuellement ou via un tag `v*`). Il soumet la version courante en canal « listed » et
+   récupère le `.xpi` signé.
+
+Penser à incrémenter `version` dans `manifest.json` avant chaque envoi.
 
 L'adresse de la télécommande (celle du site GitHub Pages par défaut) est modifiable dans la
 popup > *Réglages* : utile pour héberger la télécommande ailleurs.
