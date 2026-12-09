@@ -1,0 +1,52 @@
+<!doctype html>
+<!--
+  Telepop - extension Firefox : onglet hôte (WebRTC)
+
+  Auteur : Laurent Abbal (© 2026)
+  Site : https://telepop.codeberg.page
+  Code source : https://github.com/fabricelallemand15/telepop-firefox
+
+  Licence(s) :
+  - Code : AGPL-3.0
+  - PeerJS : MIT
+  - qrcode-generator : MIT
+-->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Telepop — connexion</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-content: center;
+        gap: 6px;
+        padding: 16px;
+        font: 13px/1.4 system-ui, sans-serif;
+        text-align: center;
+        background: Canvas;
+        color: CanvasText;
+      }
+      h1 {
+        font-size: 15px;
+        margin: 0;
+      }
+      p {
+        margin: 0;
+        opacity: 0.75;
+      }
+    </style>
+    <script src="../vendor/peerjs.min.js" defer></script>
+    <script src="hidden.js" defer></script>
+  </head>
+  <body>
+    <!-- Cet onglet reste en arrière-plan : il sert d'hôte à la connexion WebRTC. -->
+    <h1>Telepop</h1>
+    <p id="state">Démarrage…</p>
+    <p>Cet onglet garde la connexion avec le téléphone. Laissez-le ouvert.</p>
+  </body>
+</html>

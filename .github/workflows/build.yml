@@ -1,0 +1,53 @@
+#
+#  Telepop - extension Firefox : construction et publication
+#
+#  Auteur : Laurent Abbal (© 2026)
+#  Site : https://telepop.codeberg.page
+#  Code source : https://github.com/fabricelallemand15/telepop-firefox
+#
+#  Licence(s) :
+#  - Code : AGPL-3.0
+#
+#  À chaque push : analyse du code avec les règles d'addons.mozilla.org (web-ext lint)
+#  et construction de l'archive (web-ext build).
+#  Sur un tag « v* » : l'archive est en outre attachée à une release GitHub, prête à
+#  être déposée sur addons.mozilla.org ou installée via about:debugging.
+name: Construction
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Analyse (règles addons.mozilla.org)
+        run: npx --yes web-ext@latest lint --source-dir extension
+
+      - name: Construction de l'archive
+        run: npx --yes web-ext@latest build --source-dir extension --artifacts-dir artifacts
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: telepop-firefox
+          path: artifacts/*.zip
+
+      - name: Publication sur un tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*.zip
+          generate_release_notes: true

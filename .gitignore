@@ -1,0 +1,7 @@
+# Archives produites par web-ext
+artifacts/
+web-ext-artifacts/
+*.zip
+
+# Outils
+node_modules/

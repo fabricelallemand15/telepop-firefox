@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+  Telepop - extension Firefox : popup
+
+  Auteur : Laurent Abbal (© 2026)
+  Site : https://telepop.codeberg.page
+  Code source : https://github.com/fabricelallemand15/telepop-firefox
+
+  Licence(s) :
+  - Code : AGPL-3.0
+  - PeerJS : MIT
+  - qrcode-generator : MIT
+-->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Telepop</h1>
+      <label class="switch" title="Activer la télécommande">
+        <input type="checkbox" id="enabled" />
+        <span></span>
+      </label>
+    </header>
+
+    <p id="status" class="status off">Désactivée</p>
+
+    <section id="permissions" hidden>
+      <p class="hint">
+        Firefox doit autoriser Telepop à agir sur les pages : sans cela, le défilement et le
+        pointeur ne fonctionnent pas.
+      </p>
+      <button id="grant">Autoriser l’accès aux sites</button>
+    </section>
+
+    <section id="pairing" hidden>
+      <p class="hint">Scannez ce code avec votre téléphone :</p>
+      <div id="qr"></div>
+      <div class="link">
+        <input id="link" readonly />
+        <button id="copy" title="Copier le lien">Copier</button>
+      </div>
+    </section>
+
+    <details>
+      <summary>Réglages</summary>
+      <label for="remoteUrl">Adresse de la page télécommande</label>
+      <input id="remoteUrl" type="url" />
+      <button id="saveUrl">Enregistrer</button>
+      <hr />
+      <button id="regen" class="danger">Révoquer les accès (nouvelle clé)</button>
+      <p class="hint">
+        Un onglet « Telepop » reste ouvert en arrière-plan : c’est lui qui garde la connexion
+        avec le téléphone. Ne le fermez pas pendant l’utilisation.
+      </p>
+    </details>
+
+    <script src="../vendor/qrcode.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
