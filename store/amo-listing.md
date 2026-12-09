@@ -104,6 +104,30 @@ Contact : https://github.com/fabricelallemand15/telepop-firefox/issues
 
 ## Notes pour les réviseurs
 
+**Code source et compilation** (demande d'AMO pour les fichiers minifiés)
+
+L'archive de sources jointe, `telepop-firefox-source.zip`, contient tout le dépôt.
+L'extension n'a **aucune étape de compilation, de transpilation ni de minification** : les
+fichiers de `extension/` sont livrés tels quels et `web-ext build` se contente de les zipper.
+
+- Instructions pas à pas : `BUILD.md`, section 2 (ou : `git clone`, `cd`, `bash setup.sh`).
+- Script d'installation des prérequis : `setup.sh` — vérifie Node ≥ 20 et npm, installe
+  l'outillage épinglé (`npm ci`, web-ext 10.9.0), télécharge les deux bibliothèques tierces
+  depuis le registre npm et vérifie qu'elles sont identiques octet pour octet à celles livrées,
+  puis lance `web-ext lint` et `web-ext build`.
+- Système et environnement utilisés : Ubuntu 24.04 x86_64, Node.js 22.22.0, npm 10.9.2,
+  web-ext 10.9.0 (épinglé dans `package-lock.json`).
+- Versions et installation des programmes : `BUILD.md`, section 1 (Node.js : https://nodejs.org/
+  ou `nvm install 22` ; Firefox 140+ pour exécuter l'extension).
+- Comparaison avec le paquet envoyé : `BUILD.md`, section 3 (`diff -r` entre l'archive
+  construite et `extension/`).
+- Seul fichier minifié : `extension/vendor/peerjs.min.js`, qui est la distribution officielle
+  `peerjs@1.5.4` (fichier `dist/peerjs.min.js` du paquet npm), non modifiée : SHA-256
+  `ad5d8870…6fe5`, tarball `peerjs-1.5.4.tgz` SHA-256 `dfec5069…f0361`. Même vérification pour
+  `qrcode-generator@1.4.4` (`18ae399f…1780`, tarball `ab6ed47d…26ed`). Les commandes exactes
+  figurent dans `BUILD.md`, section 4.
+
+
 - **Aucun code distant.** PeerJS 1.5.4 et qrcode-generator 1.4.4 sont inclus dans `vendor/`
   (MV3 interdit le code distant). Tout le reste est lisible dans le dépôt :
   https://github.com/fabricelallemand15/telepop-firefox
