@@ -3,7 +3,7 @@
   "name": "Telepop",
   "version": "0.1.0",
   "description": "Pilotez votre navigateur depuis votre téléphone : onglets, défilement, pointeur, zoom...",
-  "author": "Laurent Abbal",
+  "author": "Laurent Abbal, Fabrice Lallemand",
   "homepage_url": "https://fabricelallemand15.github.io/telepop-firefox/",
   "icons": {
     "16": "icons/icon-16.png",

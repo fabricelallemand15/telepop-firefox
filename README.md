@@ -148,10 +148,10 @@ popup > *Réglages* : utile pour héberger la télécommande ailleurs.
 
 ---
 
-**Auteur**\
-© 2026 Laurent Abbal
+**Auteurs**\
+© 2026 Laurent Abbal et Fabrice Lallemand
 
-Mastodon : @laurentabbal@mastodon.social\
+Laurent Abbal — Mastodon : @laurentabbal@mastodon.social\
 ForgeEdu : laurentabbal.forge.apps.education.fr/\
 LinkedIn : linkedin.com/in/laurentabbal
 
