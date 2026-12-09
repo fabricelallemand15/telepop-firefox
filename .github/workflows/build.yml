@@ -1,17 +1,25 @@
 #
-#  Telepop - extension Firefox : construction et publication
+#  Telepop - extension Firefox : construction, release et publication du site
 #
 #  Auteur : Laurent Abbal (© 2026)
-#  Site : https://telepop.codeberg.page
+#  Site : https://fabricelallemand15.github.io/telepop-firefox/
 #  Code source : https://github.com/fabricelallemand15/telepop-firefox
 #
 #  Licence(s) :
 #  - Code : AGPL-3.0
 #
-#  À chaque push : analyse du code avec les règles d'addons.mozilla.org (web-ext lint)
-#  et construction de l'archive (web-ext build).
-#  Sur un tag « v* » : l'archive est en outre attachée à une release GitHub, prête à
-#  être déposée sur addons.mozilla.org ou installée via about:debugging.
+#  À chaque push :
+#  1. analyse du code avec les règles d'addons.mozilla.org (web-ext lint) ;
+#  2. construction de l'archive (web-ext build) ;
+#  3. publication du site GitHub Pages : page d'accueil, télécommande et archive.
+#
+#  Le site public est alors :
+#    https://fabricelallemand15.github.io/telepop-firefox/            page d'accueil
+#    https://fabricelallemand15.github.io/telepop-firefox/telecommande/   télécommande (QR)
+#    https://fabricelallemand15.github.io/telepop-firefox/telepop-firefox.zip
+#
+#  Sur un tag « v* », l'archive est en outre attachée à une release GitHub, prête à
+#  être déposée sur addons.mozilla.org.
 name: Construction
 
 on:
@@ -23,6 +31,12 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -51,3 +65,28 @@ jobs:
         with:
           files: artifacts/*.zip
           generate_release_notes: true
+
+      - name: Assembler le site
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p _site
+          cp site/index.html _site/index.html
+          cp -r telecommande _site/telecommande
+          cp artifacts/*.zip _site/telepop-firefox.zip
+          touch _site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

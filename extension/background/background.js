@@ -2,7 +2,7 @@
   Telepop - extension Firefox : script d'arrière-plan
 
   Auteur : Laurent Abbal (© 2026)
-  Site : https://telepop.codeberg.page
+  Site : https://fabricelallemand15.github.io/telepop-firefox
   Code source : https://github.com/fabricelallemand15/telepop-firefox
 
   Licence(s) :
@@ -14,7 +14,7 @@
 // Script d'arrière-plan (event page) : gère l'onglet hôte qui porte la connexion
 // WebRTC, et exécute les commandes reçues du téléphone.
 
-const DEFAULT_REMOTE_URL = 'https://telepop.codeberg.page/telecommande/';
+const DEFAULT_REMOTE_URL = 'https://fabricelallemand15.github.io/telepop-firefox/telecommande/';
 
 // Firefox borne le zoom d'un onglet entre 30 % et 500 % : le premier palier
 // de Chrome (25 %) est hors limites et déclencherait une erreur.

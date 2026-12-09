@@ -1,0 +1,141 @@
+<!doctype html>
+<!--
+  Telepop - télécommande (page web pour le téléphone)
+
+  Auteur : Laurent Abbal (© 2026)
+  Site : https://fabricelallemand15.github.io/telepop-firefox/telecommande/
+  Code source : https://github.com/fabricelallemand15/telepop-firefox
+
+  Licence(s) :
+  - Code : AGPL-3.0
+  - PeerJS : MIT
+  - Polices Archivo Black et Rubik : SIL Open Font License 1.1
+-->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#fff3e3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1e1b2e" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Telepop" />
+    <title>Telepop - télécommande</title>
+
+    <!-- Référencement (page outil : accessible après appairage, non indexée) -->
+    <meta name="description" content="Télécommande Telepop : pilotez votre navigateur depuis votre téléphone après avoir scanné le QR code de l'extension." />
+    <meta name="keywords" content="Telepop, télécommande, navigateur, extension Chromium, Chrome, Edge, Brave, téléphone, WebRTC, présentation, défilement, pointeur" />
+    <meta name="author" content="Laurent Abbal" />
+    <meta name="copyright" content="© 2026 Laurent Abbal" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="revisit-after" content="30 days" />
+    <meta name="language" content="fr" />
+    <meta name="distribution" content="global" />
+    <meta name="rating" content="general" />
+    <link rel="canonical" href="https://fabricelallemand15.github.io/telepop-firefox/telecommande/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Telepop" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:url" content="https://fabricelallemand15.github.io/telepop-firefox/telecommande/" />
+    <meta property="og:title" content="Telepop - télécommande" />
+    <meta property="og:description" content="La télécommande de votre navigateur, dans votre téléphone." />
+    <meta property="og:image" content="https://fabricelallemand15.github.io/telepop-firefox/telecommande/img/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Telepop - la télécommande de votre navigateur, dans votre téléphone" />
+
+    <!-- Twitter card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Telepop - télécommande" />
+    <meta name="twitter:description" content="La télécommande de votre navigateur, dans votre téléphone." />
+    <meta name="twitter:image" content="https://fabricelallemand15.github.io/telepop-firefox/telecommande/img/og-image.png" />
+    <meta name="twitter:image:alt" content="Telepop - la télécommande de votre navigateur, dans votre téléphone" />
+
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preload" href="fonts/archivo-black-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/rubik-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topcard">
+        <img class="logo" src="img/favicon.svg" alt="" width="40" height="40" />
+        <div class="topcard-text">
+          <div class="title">
+            <span id="dot" class="dot"></span>
+            <span id="tabTitle">Non connecté</span>
+          </div>
+          <div class="meta"><span id="tabPos"></span> <span id="zoom"></span></div>
+        </div>
+      </header>
+
+      <div id="message" class="message" hidden></div>
+
+      <div class="segmented" role="tablist">
+        <button id="modeScroll" class="selected" role="tab">Défiler</button>
+        <button id="modePointer" role="tab">Pointeur</button>
+      </div>
+
+      <div id="pad" class="pad">
+        <span id="padHint" class="pad-hint">Glissez pour défiler</span>
+      </div>
+
+      <div id="pointerTools" class="row row-tools" hidden>
+        <button data-cmd="pointer" data-action="selectWord" class="wide">Mot</button>
+        <button id="copy" data-cmd="copy" class="wide">Copier</button>
+      </div>
+
+      <div id="scrollTools" class="row row-scroll">
+        <button data-cmd="scroll" data-mode="top" aria-label="Haut de page">⤒</button>
+        <button data-cmd="scroll" data-mode="pageUp" aria-label="Page précédente">▲</button>
+        <button data-cmd="scroll" data-mode="pageDown" aria-label="Page suivante">▼</button>
+        <button data-cmd="scroll" data-mode="bottom" aria-label="Bas de page">⤓</button>
+      </div>
+
+      <div class="row row-tabs">
+        <button data-cmd="prevTab" class="wide" aria-label="Onglet précédent">◀ Onglet</button>
+        <button id="showTabs" aria-label="Liste des onglets">☰</button>
+        <button data-cmd="nextTab" class="wide" aria-label="Onglet suivant">Onglet ▶</button>
+      </div>
+
+      <div class="row row-zoom">
+        <button data-cmd="zoomOut" aria-label="Dézoomer">−</button>
+        <button data-cmd="zoomReset" aria-label="Zoom 100 %">100%</button>
+        <button data-cmd="zoomIn" aria-label="Zoomer">+</button>
+        <button data-cmd="fullscreen" aria-label="Plein écran">⛶</button>
+      </div>
+
+      <div class="row row-nav">
+        <button data-cmd="back" aria-label="Page précédente">←</button>
+        <button data-cmd="reload" aria-label="Recharger">↻</button>
+        <button data-cmd="forward" aria-label="Page suivante">→</button>
+        <button data-cmd="newTab" aria-label="Nouvel onglet">＋</button>
+        <button data-cmd="closeTab" class="danger" aria-label="Fermer l'onglet">✕</button>
+      </div>
+    </div>
+
+    <dialog id="tabsDialog">
+      <h2>Onglets</h2>
+      <ul id="tabList"></ul>
+      <button id="closeTabs">Fermer</button>
+    </dialog>
+
+    <dialog id="textDialog">
+      <h2>Texte sélectionné</h2>
+      <p class="note">Copié dans le presse-papiers de l'ordinateur.</p>
+      <textarea id="selectedText" readonly></textarea>
+      <div class="row">
+        <button id="copyPhone">Copier sur le téléphone</button>
+        <button id="closeText">Fermer</button>
+      </div>
+    </dialog>
+
+    <script src="vendor/peerjs.min.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

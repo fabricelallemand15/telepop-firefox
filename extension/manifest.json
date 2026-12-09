@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "Pilotez votre navigateur depuis votre téléphone : onglets, défilement, pointeur, zoom...",
   "author": "Laurent Abbal",
-  "homepage_url": "https://telepop.codeberg.page/",
+  "homepage_url": "https://fabricelallemand15.github.io/telepop-firefox/",
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
@@ -13,7 +13,7 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "{a3ecd445-3442-4ad5-807e-aef900fdda92}",
+      "id": "telepop@fabricelallemand15.github.io",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": [

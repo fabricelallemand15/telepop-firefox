@@ -1,25 +1,24 @@
-**Site : https://telepop.codeberg.page**
+**Site : https://fabricelallemand15.github.io/telepop-firefox/**
 
 # Telepop - extension Firefox
 
 Pilotez votre navigateur depuis votre téléphone : changer d'onglet, défiler, pointer, zoomer, naviguer, plein écran...
 
-Extension Firefox (Manifest V3) : version Firefox de l'extension Chromium [telepop/extension-chrome](https://codeberg.org/telepop/extension-chrome).
-Les deux versions partagent le **même protocole** et la **même télécommande** : seule la partie
-embarquée dans le navigateur change. Elles sont numérotées séparément (Firefox : `0.1.0`,
-Chrome : `0.3.1`).
+Extension Firefox (Manifest V3), version Firefox de l'extension Chromium *Telepop*
+(© Laurent Abbal, AGPL-3.0). Elle embarque sa propre télécommande : ce dépôt est autonome,
+aucun service tiers ni dépôt externe n'est nécessaire.
 
 - Code source : https://github.com/fabricelallemand15/telepop-firefox
-- Présentation et installation : https://telepop.codeberg.page
-- Télécommande (ouverte par le QR code) : https://telepop.codeberg.page/telecommande/ (dépôt [telepop/telecommande](https://codeberg.org/telepop/telecommande))
+- Télécommande : https://fabricelallemand15.github.io/telepop-firefox/telecommande/
+- Archive de l'extension : https://fabricelallemand15.github.io/telepop-firefox/telepop-firefox.zip
 
 ## Fonctionnement
 
 ```
-Téléphone (dépôt telecommande)  ⇄  WebRTC pair-à-pair  ⇄  Onglet hôte (extension/hidden/)
-                 ↘                ⇅ messages                ⇅
-               serveur de signalisation PeerJS        Script d'arrière-plan
-                  (0.peerjs.com)                    (onglets, zoom, injection)
+Téléphone (télécommande)  ⇄  WebRTC pair-à-pair  ⇄  Onglet hôte (extension/hidden/)
+            ↘                  ⇅ messages               ⇅
+      serveur de signalisation PeerJS           Script d'arrière-plan
+         (0.peerjs.com)                       (onglets, zoom, injection)
 ```
 
 - L'extension ouvre une connexion WebRTC dans un **onglet en arrière-plan** (voir ci-dessous).
@@ -58,20 +57,25 @@ est exclu de la liste d'onglets envoyée au téléphone et des commandes *onglet
 
 ```
 telepop-firefox/
-├── .github/workflows/build.yml    Analyse web-ext, archive et release GitHub
-├── extension/                     Extension Firefox (Manifest V3)
+├── .github/workflows/build.yml   Analyse web-ext, archive, release et site Pages
+├── extension/                    Extension Firefox (Manifest V3)
 │   ├── manifest.json
-│   ├── background/                Script d'arrière-plan : commandes, onglets, zoom, surveillance
-│   ├── hidden/                    Onglet hôte qui héberge la connexion WebRTC
-│   ├── popup/                     Popup : interrupteur, QR code, réglages
-│   ├── content/                   Pointeur injecté dans la page à la demande
-│   ├── icons/                     Icônes 16, 32, 48 et 128 px
-│   └── vendor/                    PeerJS, qrcode-generator
+│   ├── background/               Script d'arrière-plan : commandes, onglets, zoom, surveillance
+│   ├── hidden/                   Onglet hôte qui héberge la connexion WebRTC
+│   ├── popup/                    Popup : interrupteur, QR code, réglages
+│   ├── content/                  Pointeur injecté dans la page à la demande
+│   ├── icons/                    Icônes 16, 32, 48 et 128 px
+│   └── vendor/                   PeerJS, qrcode-generator
+├── telecommande/                 Page web ouverte sur le téléphone (PWA)
+├── site/                         Page d'accueil publiée sur GitHub Pages
 ├── LICENSE
 └── README.md
 ```
 
 Bibliothèques incluses : [PeerJS](https://peerjs.com) 1.5.4 et [qrcode-generator](https://github.com/kazuhikoarai/qrcode-generator) 1.4.4 (le code distant est interdit en MV3).
+
+La télécommande (`telecommande/`) et l'extension partagent le même format de messages :
+toute modification du protocole doit être faite des deux côtés.
 
 ## Installation
 
@@ -91,12 +95,13 @@ npx web-ext run --source-dir extension
 npx web-ext lint --source-dir extension   # même analyse que addons.mozilla.org
 ```
 
-### Depuis une release GitHub
+### Depuis le site ou une release
 
-Télécharger `telepop-0.1.0.zip` dans l'onglet *Releases*, le décompresser, puis charger
+Télécharger [telepop-firefox.zip](https://fabricelallemand15.github.io/telepop-firefox/telepop-firefox.zip)
+(ou l'archive versionnée dans l'onglet *Releases*), le décompresser, puis charger
 `manifest.json` depuis `about:debugging`. C'est aussi le fichier à déposer sur
 [addons.mozilla.org](https://addons.mozilla.org/firefox/) pour une publication permanente
-(identifiant `{a3ecd445-3442-4ad5-807e-aef900fdda92}`, figé après la première soumission).
+(identifiant `telepop@fabricelallemand15.github.io`, figé après la première soumission).
 
 ## Autoriser l'accès aux sites
 
@@ -124,8 +129,12 @@ un bouton *Autoriser l'accès aux sites* (Firefox exige un clic pour redemander 
 ## Publication
 
 Le workflow [`.github/workflows/build.yml`](.github/workflows/build.yml) s'exécute à chaque push :
-il lance `web-ext lint` (les règles exactes d'addons.mozilla.org) puis construit l'archive.
-Sur un tag `v*`, l'archive est attachée à une release GitHub :
+
+1. `web-ext lint` (les règles exactes d'addons.mozilla.org) ;
+2. construction de l'archive de l'extension ;
+3. publication du site GitHub Pages : page d'accueil, télécommande et archive.
+
+Sur un tag `v*`, l'archive est en outre attachée à une release GitHub :
 
 ```sh
 git tag v0.1.0 && git push origin v0.1.0
@@ -134,7 +143,8 @@ git tag v0.1.0 && git push origin v0.1.0
 Publier sur addons.mozilla.org : soit déposer l'archive de la release, soit `web-ext sign`
 (jeton API AMO), puis mettre à jour le numéro de version dans `manifest.json`.
 
-L'adresse de la télécommande (`https://telepop.codeberg.page/telecommande/` par défaut) est modifiable dans la popup > *Réglages*. La télécommande et l'extension partagent le même format de messages : toute modification du protocole doit être faite dans les trois dépôts (télécommande, extension Chrome, extension Firefox).
+L'adresse de la télécommande (celle du site GitHub Pages par défaut) est modifiable dans la
+popup > *Réglages* : utile pour héberger la télécommande ailleurs.
 
 ---
 

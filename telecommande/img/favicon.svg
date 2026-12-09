@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Telepop">
+  <!--
+    Telepop - logo
+
+    Auteur : Laurent Abbal (© 2026)
+    Site : https://fabricelallemand15.github.io/telepop-firefox/telecommande/
+    Code source : https://github.com/fabricelallemand15/telepop-firefox
+
+    Licence(s) :
+    - AGPL-3.0
+  -->
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="#ffc83d" stroke="#141414" stroke-width="7"/>
+  <g transform="rotate(-12 52 64)">
+    <rect x="36" y="32" width="44" height="76" rx="11" fill="#141414"/>
+    <rect x="30" y="26" width="44" height="76" rx="11" fill="#fffdf8" stroke="#141414" stroke-width="6"/>
+    <rect x="38" y="36" width="28" height="46" rx="4" fill="#3b5bff"/>
+    <circle cx="52" cy="92" r="4" fill="#141414"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M85.47 34.96A16 16 0 0 1 95.04 55.47" stroke="#141414" stroke-width="13"/>
+    <path d="M90.26 21.81A30 30 0 0 1 108.19 60.26" stroke="#141414" stroke-width="13"/>
+    <path d="M85.47 34.96A16 16 0 0 1 95.04 55.47" stroke="#ff8ec4" stroke-width="6"/>
+    <path d="M90.26 21.81A30 30 0 0 1 108.19 60.26" stroke="#ff8ec4" stroke-width="6"/>
+  </g>
+</svg>

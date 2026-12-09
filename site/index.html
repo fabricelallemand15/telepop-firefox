@@ -1,0 +1,168 @@
+<!doctype html>
+<!--
+  Telepop - page d'accueil du site (GitHub Pages)
+
+  Auteur : Laurent Abbal (© 2026)
+  Site : https://fabricelallemand15.github.io/telepop-firefox/
+  Code source : https://github.com/fabricelallemand15/telepop-firefox
+
+  Licence(s) :
+  - Code : AGPL-3.0
+-->
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Telepop - pilotez Firefox depuis votre téléphone</title>
+    <meta
+      name="description"
+      content="Extension Firefox qui transforme votre téléphone en télécommande : onglets, défilement, pointeur, zoom, plein écran. Connexion WebRTC de pair à pair."
+    />
+    <style>
+      :root {
+        --bg: #fff3e3;
+        --fg: #1d1d1f;
+        --muted: #6e6e73;
+        --accent: #5b5bd6;
+        --card: #ffffff;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #17171a;
+          --fg: #f2f2f7;
+          --muted: #a1a1a6;
+          --card: #212127;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 32px 20px 64px;
+        font: 16px/1.55 system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      main {
+        max-width: 620px;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0 0 4px;
+      }
+      .tagline {
+        margin: 0 0 28px;
+        color: var(--muted);
+      }
+      h2 {
+        font-size: 1.05rem;
+        margin: 30px 0 10px;
+      }
+      .card {
+        background: var(--card);
+        border-radius: 12px;
+        padding: 18px 20px;
+        border: 1px solid color-mix(in srgb, var(--muted) 22%, transparent);
+      }
+      ol {
+        margin: 0;
+        padding-left: 20px;
+      }
+      li + li {
+        margin-top: 6px;
+      }
+      code {
+        font-size: 0.92em;
+        background: color-mix(in srgb, var(--muted) 15%, transparent);
+        border-radius: 4px;
+        padding: 1px 5px;
+      }
+      a {
+        color: var(--accent);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+      }
+      .button {
+        display: inline-block;
+        padding: 10px 16px;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .button.secondary {
+        background: transparent;
+        color: var(--accent);
+        border: 1px solid var(--accent);
+      }
+      footer {
+        margin-top: 40px;
+        padding-top: 16px;
+        border-top: 1px solid color-mix(in srgb, var(--muted) 22%, transparent);
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Telepop</h1>
+      <p class="tagline">
+        Pilotez Firefox depuis votre téléphone : onglets, défilement, pointeur, zoom,
+        navigation, plein écran. Les commandes passent directement d'un appareil à
+        l'autre, en pair-à-pair (WebRTC).
+      </p>
+
+      <h2>Installer l'extension</h2>
+      <div class="card">
+        <ol>
+          <li>
+            Télécharger <a href="telepop-firefox.zip">telepop-firefox.zip</a> et le
+            décompresser.
+          </li>
+          <li>
+            Ouvrir <code>about:debugging#/runtime/this-firefox</code> dans Firefox.
+          </li>
+          <li>
+            Cliquer sur <em>Charger un module temporaire…</em> et choisir le fichier
+            <code>manifest.json</code> du dossier décompressé.
+          </li>
+          <li>
+            Cliquer sur l'icône Telepop, activer l'interrupteur, puis scanner le QR code
+            avec le téléphone.
+          </li>
+        </ol>
+        <p class="tagline" style="margin: 14px 0 0">
+          Le module temporaire disparaît au redémarrage de Firefox : pour une installation
+          permanente, l'extension doit être publiée sur addons.mozilla.org.
+        </p>
+      </div>
+
+      <h2>Télécommande</h2>
+      <div class="card">
+        <p style="margin: 0">
+          C'est la page que le téléphone ouvre en scannant le QR code. On peut aussi
+          l'ouvrir directement, puis saisir l'identifiant et la clé affichés dans la popup.
+        </p>
+      </div>
+
+      <div class="actions">
+        <a class="button" href="telecommande/">Ouvrir la télécommande</a>
+        <a class="button secondary" href="https://github.com/fabricelallemand15/telepop-firefox">Code source</a>
+      </div>
+
+      <footer>
+        © 2026 Laurent Abbal — licence AGPL-3.0. Bibliothèques tierces : PeerJS et
+        qrcode-generator (MIT).
+      </footer>
+    </main>
+  </body>
+</html>

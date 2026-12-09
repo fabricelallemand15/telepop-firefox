@@ -2,7 +2,7 @@
   Telepop - extension Firefox : pointeur injecté dans la page
 
   Auteur : Laurent Abbal (© 2026)
-  Site : https://telepop.codeberg.page
+  Site : https://fabricelallemand15.github.io/telepop-firefox
   Code source : https://github.com/fabricelallemand15/telepop-firefox
 
   Licence(s) :
